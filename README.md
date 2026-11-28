@@ -20,7 +20,7 @@ functionality are tracked separately in
 
 - Java 25
 - Spring Boot 4.2.0
-- Maven Wrapper 3.10.1
+- Maven 3.10.1 (pinned by the Maven Wrapper; wrapper scripts 3.3.4)
 - Spring Modulith 2.2.0
 - SQLite with Xerial JDBC
 - Hibernate ORM with the SQLite community dialect
