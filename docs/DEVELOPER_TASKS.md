@@ -234,7 +234,7 @@ The guild foundation is complete when:
   behavior.
 - Membership operations are implemented at the agreed minimum level.
 - Guild-scoped access checks prevent cross-guild data exposure.
-- `./mvnw verify` passes.
+- `bash ./mvnw verify` passes.
 - The README and API documentation describe the implemented behavior.
 
 ## Suggested task order
