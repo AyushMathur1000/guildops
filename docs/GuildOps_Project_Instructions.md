@@ -134,9 +134,13 @@ revisited.
 
 ### Backend baseline
 
--   Java (target Java 21 unless the project explicitly upgrades it)
--   Spring Boot
--   Maven
+-   Java 25 (current repository target; change only through an explicit project decision)
+-   Spring Boot 4.2.0 (current repository baseline)
+-   Maven 3.10.1 via Maven Wrapper (wrapper scripts 3.3.4; use `bash ./mvnw` or `mvnw.cmd`)
+-   Spring Modulith 2.2.0 core support (current repository baseline).
+    Do not add its optional persistent event-publication registry until
+    transactional event listeners are actually introduced and a
+    SQLite-compatible migration is prepared.
 -   Spring Web for REST endpoints
 -   Spring Data JPA / Hibernate only where it provides useful value
 -   SQLite JDBC driver
@@ -161,8 +165,7 @@ authentication/authorization decision for the intended deployment.
 
 ### Build and configuration practices
 
--   Keep configuration in `application.yml` and
-    environment/profile-specific overrides where needed.
+-   Keep configuration in `application.properties` (the current repository convention) or `application.yml`, with environment/profile-specific overrides where needed. Use one format consistently.
 -   Do not commit secrets, real credentials, tokens, or production data.
 -   Keep the SQLite database file outside the packaged JAR and exclude
     it from Git.
@@ -496,9 +499,9 @@ regressions without making the project cumbersome.
 Useful commands:
 
 ``` bash
-mvn test
-mvn verify
-mvn clean verify
+bash ./mvnw test
+bash ./mvnw verify
+bash ./mvnw clean verify
 ```
 
 Use the least expensive command that provides adequate confidence during
@@ -566,7 +569,7 @@ changes.
 For this small project, use a lightweight trunk-based workflow:
 
 -   `main` branch is always deployable but never commit or merge to it, only admins are allowed to merge.
--   `develop` is the stable, buildable branch.
+-   `develop` is the primary integration ("god") branch and should remain buildable.
 -   Never commit directly to `develop`.
 -   Create short-lived feature branches for non-trivial work.
 -   Merge completed work back into `develop` through a pull request when
