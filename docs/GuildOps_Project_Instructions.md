@@ -8,7 +8,8 @@ changing scope, or generating code.
 **Status:** Living project guide. Update it when a deliberate project
 decision changes.\
 **Current direction:** A deliberately small, single-instance backend
-service for guild-related game data and operations.
+service for guild-related game data and operations.\
+**Dev Team:** Two developers only with little time at their disposal. (AI assistance is used to avoid complexity and reduce time spent on boilerplate code.)\
 
 ------------------------------------------------------------------------
 
