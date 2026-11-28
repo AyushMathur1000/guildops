@@ -27,7 +27,8 @@ functionality are tracked separately in
 - Flyway for schema migrations
 
 Use the Maven Wrapper so everyone uses the repository's pinned Maven
-version.
+version. The checked-in Unix wrapper is invoked through Bash because its
+executable bit is not currently set in Git.
 
 ## Prerequisites
 
@@ -39,15 +40,15 @@ Check your environment:
 
 ```bash
 java -version
-./mvnw -version
+bash ./mvnw -version
 ```
 
-On Windows, use `mvnw.cmd` instead of `./mvnw`.
+On Windows, use `mvnw.cmd` instead of `mvnw`.
 
 ## Run locally
 
 ```bash
-./mvnw spring-boot:run
+bash ./mvnw spring-boot:run
 ```
 
 By default, SQLite creates/uses `guildops.db` in the repository working
@@ -58,7 +59,7 @@ To use a different database path:
 Linux/macOS:
 
 ```bash
-GUILDOPS_DB_PATH=/absolute/path/to/guildops.db ./mvnw spring-boot:run
+GUILDOPS_DB_PATH=/absolute/path/to/guildops.db bash ./mvnw spring-boot:run
 ```
 
 PowerShell:
@@ -75,8 +76,8 @@ filesystem.
 ## Build and test
 
 ```bash
-./mvnw test
-./mvnw verify
+bash ./mvnw test
+bash ./mvnw verify
 ```
 
 The GitHub Actions build runs `verify` for pull requests targeting
