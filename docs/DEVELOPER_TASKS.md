@@ -211,7 +211,10 @@ time experimenting blindly:
    mapping, foreign-key enforcement, busy timeout, and transaction
    behavior.
 2. **Flyway migration setup:** verify migration discovery and startup
-   ordering against the selected Flyway/Spring Boot versions.
+   ordering against the selected Flyway/Spring Boot versions. If
+   transactional event listeners are introduced, evaluate the
+   Spring Modulith event-publication registry and add its SQLite schema
+   through a migration before enabling the JPA registry.
 3. **Spring Modulith verification:** once real modules exist, add
    architecture tests that detect unwanted cross-module dependencies.
 4. **Authentication boundary:** help design a minimal mechanism based on
