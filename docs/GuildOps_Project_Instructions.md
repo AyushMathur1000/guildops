@@ -136,7 +136,7 @@ revisited.
 
 -   Java 25 (current repository target; change only through an explicit project decision)
 -   Spring Boot 4.2.0 (current repository baseline)
--   Maven Wrapper 3.10.1 (use `./mvnw` or `mvnw.cmd`)
+-   Maven Wrapper 3.10.1 (use `bash ./mvnw` or `mvnw.cmd`)
 -   Spring Modulith 2.2.0 (current repository baseline)
 -   Spring Web for REST endpoints
 -   Spring Data JPA / Hibernate only where it provides useful value
@@ -496,9 +496,9 @@ regressions without making the project cumbersome.
 Useful commands:
 
 ``` bash
-mvn test
-mvn verify
-mvn clean verify
+bash ./mvnw test
+bash ./mvnw verify
+bash ./mvnw clean verify
 ```
 
 Use the least expensive command that provides adequate confidence during
