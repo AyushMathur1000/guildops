@@ -136,7 +136,7 @@ revisited.
 
 -   Java 25 (current repository target; change only through an explicit project decision)
 -   Spring Boot 4.2.0 (current repository baseline)
--   Maven Wrapper 3.10.1 (use `bash ./mvnw` or `mvnw.cmd`)
+-   Maven 3.10.1 via Maven Wrapper (wrapper scripts 3.3.4; use `bash ./mvnw` or `mvnw.cmd`)
 -   Spring Modulith 2.2.0 (current repository baseline)
 -   Spring Web for REST endpoints
 -   Spring Data JPA / Hibernate only where it provides useful value
