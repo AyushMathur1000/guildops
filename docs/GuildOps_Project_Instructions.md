@@ -137,7 +137,10 @@ revisited.
 -   Java 25 (current repository target; change only through an explicit project decision)
 -   Spring Boot 4.2.0 (current repository baseline)
 -   Maven 3.10.1 via Maven Wrapper (wrapper scripts 3.3.4; use `bash ./mvnw` or `mvnw.cmd`)
--   Spring Modulith 2.2.0 (current repository baseline)
+-   Spring Modulith 2.2.0 core support (current repository baseline).
+    Do not add its optional persistent event-publication registry until
+    transactional event listeners are actually introduced and a
+    SQLite-compatible migration is prepared.
 -   Spring Web for REST endpoints
 -   Spring Data JPA / Hibernate only where it provides useful value
 -   SQLite JDBC driver
