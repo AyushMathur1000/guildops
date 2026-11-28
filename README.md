@@ -85,12 +85,18 @@ The GitHub Actions build runs `verify` for pull requests targeting
 
 ## Database schema policy
 
-- Flyway migrations are the source of truth for schema changes.
+- Flyway migrations are the source of truth for application schema changes.
 - Add new migrations under `src/main/resources/db/migration`.
 - Never use Hibernate `ddl-auto=update` to evolve a shared database.
 - Hibernate is configured to validate entity mappings against the
   migrated schema.
 - Do not commit database files or SQLite WAL/SHM files.
+
+Spring Modulith's core module support is enabled, but its optional JPA
+event-publication registry is deliberately not included yet. Add that
+registry only when the application introduces transactional event
+listeners, together with a reviewed SQLite-compatible Flyway migration
+and persistence tests.
 
 There are no domain schema migrations yet. The first persistence feature
 should introduce its initial migration alongside its domain
