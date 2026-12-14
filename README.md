@@ -38,7 +38,7 @@ executable bit is not currently set in Git.
 
 ## Prerequisites
 
-- JDK 25
+- Java Development Kit (JDK) 25
 - Git
 - No separate database server is required
 
